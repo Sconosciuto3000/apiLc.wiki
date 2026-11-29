@@ -1,7 +1,7 @@
 # Istruzioni per l'uso di apiLowCost
 
 ## Generazione immagini
-Come prompt usare frasi lunghe e complesse.
+Come prompt usare frasi lunghe e complesse. In questa fase dello sviluppo è possibile generare una sola immagine alla volta (sconsigliato)
 
 ## Generazione video
 Per generare un video IA, il prompt deve seguire i seguenti requesiti:

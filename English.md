@@ -46,46 +46,46 @@ apiLc can also be used by developers (web, software, etc.) through our public AP
 Windows (PowerShell): `curl.exe -X POST https://api.apilc.ch/v1/create_account`
 macOS or Linux: `curl -X POST https://api.apilc.ch/v1/create_account`
 
-The command will return output similar to `{“status”: “ok”, “details”: {“account_id”: “...”, ‘account_token’: “...”}}`
+The command will return output similar to `{"status": "ok", "details": {"account_id": "...", 'account_token": "..."}}`
 
 **IMPORTANT!** Save the ID and token to avoid losing access to your account
 
 ## Top Up Funds
 
-Windows (PowerShell): `curl.exe -X POST https://api.apilc.ch/top-up -H “Content-Type: application/json” -d '{“account_id”: “(your_account_id)”, “account_token”: “(your_account_token)”, ‘amount’: “(amount_to_top_up)”}'`
+Windows (PowerShell): `curl.exe -X POST https://api.apilc.ch/v1/top-up -H "Content-Type: application/json" -d '{"account_id": "(your_account_id)", "account_token": "(your_account_token)", "amount": "(amount_to_top_up)"}'`
 
-macOS or Linux: `curl -X POST https://api.apilc.ch/v1/top-up -H “Content-Type: application/json” -d '{“account_id”: “(your_account_id)”, “account_token”: “(your_account_token)”, ‘amount’: “(amount_to_top_up)”}'`
+macOS or Linux: `curl -X POST https://api.apilc.ch/v1/top-up -H "Content-Type: application/json" -d '{"account_id": "(your_account_id)", "account_token": "(your_account_token)", "amount": "(amount_to_top_up)"}'`
 
 The command may return different outputs:
-* `{“status”: “ok”, ‘url’: “(payment_url)”}`
-* `{“status”: “error”, “details”: {‘error’: “...”}`
+* `{"status": "ok", 'url": "(payment_url)"}`
+* `{"status": "error", "details": {"error": "..."}`
 
 ## Content Generation
 
-Windows (PowerShell): `curl.exe -X POST https://api.apilc.ch/v1/generate -H “Content-Type: application/json” -d '{“account_id”: “(your_account_id)”, “account_token”: “(your_account_token)”, ‘type’: “(img, video, or music)”, “prompt”: “(your_prompt)”, “quantity”: “(1 for a single image, 2 for multiple images (see instructions))”, ‘over_10s’: “(true or false, for videos only)”}'`
+Windows (PowerShell): `curl.exe -X POST https://api.apilc.ch/v1/generate -H "Content-Type: application/json" -d '{"account_id": "(your_account_id)", "account_token": "(your_account_token)", "type": "(img, video, or music)", "prompt": "(your_prompt)", "quantity": "(1 for a single image, 2 for multiple images (see instructions))", "over_10s": "(true or false, for videos only)"}'`
 
-macOS or Linux: `curl -X POST https://api.apilc.ch/v1/generate -H “Content-Type: application/json” -d '{“account_id”: “(your_account_id)”, “account_token”: “(your_account_token)”, ‘type’: “(img, video, or music)”, “prompt”: “(your_prompt)”, “quantity”: “(1 for a single image, 2 for multiple images (see instructions))”, ‘over_10s’: “(true or false, for videos only)”}'`
+macOS or Linux: `curl -X POST https://api.apilc.ch/v1/generate -H "Content-Type: application/json" -d '{"account_id": "(your_account_id)", "account_token": "(your_account_token)", "type": "(img, video, or music)", "prompt": "(your_prompt)", "quantity": "(1 for a single image, 2 for multiple images (see instructions))", "over_10s": "(true or false, for videos only)"}'`
 
 The command can return several different outputs:
-* `{“status”: “ok”, “details”: {‘order’: “(order_nr)”}}`
-* `{“status”: “error”, “details”: {‘error’: “Insufficient funds”}}`
-* `{“status”: “error”, “details”: {‘error’: “Invalid Password”}}`
-* `{“status”: “error”, “details”: {‘error’: “Account does not exist”}}`
+* `{"status": "ok", "details": {"order": "(order_nr)"}}`
+* `{"status": "error", "details": {"error": "Insufficient funds"}}`
+* `{"status": "error", "details": "'error": "Invalid Password"}}`
+* `{"status": "error", "details": {"error": "Account does not exist"}}`
 
 ## Download
 
-Windows (PowerShell): `curl.exe -X POST https://api.apilc.ch/v1/download -H “Content-Type: application/json” -d '{“account_id”: “(your_account_id)”, “account_token”: “(your_account_token)”, ‘order’: “(all or order number, in string format)”}'`
+Windows (PowerShell): `curl.exe -X POST https://api.apilc.ch/v1/download -H "Content-Type: application/json" -d '{"account_id": "(your_account_id)", "account_token": "(your_account_token)", "order": "(all or order number, in string format)"}'`
 
-macOS or Linux: `curl -X POST https://api.apilc.ch/v1/download -H “Content-Type: application/json” -d '{“account_id”: “(your_account_id)”, “account_token”: “(your_account_token)”, ‘order’: “(all or order number, in string format)”}'`
+macOS or Linux: `curl -X POST https://api.apilc.ch/v1/download -H "Content-Type: application/json" -d '{"account_id": "(your_account_id)", "account_token": "(your_account_token)", "order": "(all or order number, in string format)"}'`
 
 The command may return different outputs:
-* `{“status”: “ok”, “details”: {‘redirect’: “(download_link)”}}`
-* `{“status”: “wait”, “details”: {‘error’: “wait”}}`
-* `{“status”: “error”, “details”: {‘error’: “Invalid Token”}}`
-* `{“status”: “error”, “details”: {‘error’: “Invalid order”}}`
-* `{“status”: “ok”, “details”: {“orders_ok”: “(ready orders)”, ‘wait_orders’: “(unready orders)”}}`
-* `{“status”: “error”, “details”: {‘error’: “Invalid Password”}}`
-* `{“status”: “error”, “details”: {‘error’: “Account does not exist”}}`
+* `{"status": "ok", "details": {"redirect": "(download_link)"}}`
+* `{"status": "wait", "details": {"error": "wait"}}`
+* `{"status": "error", "details": {"error": "Invalid Token"}}`
+* `{"status": "error", "details": {"error": "Invalid order"}}`
+* `{"status": "ok", "details": {"orders_ok": "(ready orders)", "wait_orders": "(unready orders)"}}`
+* `{"status": "error", "details": {"error": "Invalid Password"}}`
+* `{"status": "error", "details": {"error": "Account does not exist"}}`
 
 **IMPORTANT!** To download the file, you MUST send a POST request to the download endpoint to unlock the files.
 

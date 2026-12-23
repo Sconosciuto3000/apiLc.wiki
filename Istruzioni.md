@@ -9,3 +9,13 @@ Per generare un video IA, il prompt deve seguire i seguenti requesiti:
 2. Per chiudere una frase bisogna andare a capo. Ogni frase vale 5 secondi del risultato finale.
 3. Per ogni frase bisogna ripetere il/i soggetto/i per assicurarsi che il modello non faccia errori nella generazioni di volti o personaggi.
 4. Le frasi devono contenere più dettagli possibili: maggiori sono i dettagli, maggiore precisione avranno i video.
+
+## Generazione Musica
+1. Per dividere lo stile dal corpo delle canzoni usare 3 hashtag (`###`).
+> Esempio:
+> 
+> `### Rock, Upbeat`
+>
+> `### [Intro]`
+>
+> ...

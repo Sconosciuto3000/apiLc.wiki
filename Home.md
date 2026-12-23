@@ -1,5 +1,5 @@
 # apiLc
-**apiLowCost** è un servizio di generazione immagini e video (con audio) con IA ad un prezzo basso.
+**apiLowCost** è un servizio di generazione immagini, musica e video (con audio) con IA ad un prezzo basso.
 
 **Tariffe**:
 - < 1'000 foto: 0.01$ a foto
